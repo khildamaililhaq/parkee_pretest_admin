@@ -1,0 +1,19 @@
+doctype html
+html
+  head
+    title Dashboard
+    = csrf_meta_tags
+    = csp_meta_tag
+    meta name="viewport" content="width=device-width, initial-scale=1"
+    = stylesheet_link_tag "application", "data-turbo-track": "reload"
+    = javascript_importmap_tags
+    = action_cable_meta_tag
+
+  body.flex.h-screen.bg-gray-100
+    = render Layout::SidebarComponent.new(menu: MENU_STRUCTURE)
+
+    main.flex-1.overflow-auto.p-6
+      = render Layout::TopbarComponent.new(title: content_for?(:title) ? yield(:title) : "Dashboard", user: {name: 'alil'})
+
+      = turbo_frame_tag :main_content do
+        = yield

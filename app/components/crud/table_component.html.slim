@@ -1,0 +1,25 @@
+div.bg-white.shadow-md.rounded-xl.overflow-hidden
+  table.w-full.text-sm.text-left.text-gray-700
+    thead.bg-gray-100
+      tr
+        - @columns.each do |col|
+          = render Crud::TableHeaderComponent.new( \
+          label: col[:label], \
+            field: col[:field], \
+              current_sort: params[:sort], \
+                current_direction: params[:direction] \
+                  )
+
+        - if @actions
+          th.px-6.py-3.text-right Actions
+
+    tbody
+      - @records.each do |record|
+        tr.border-b.hover:bg-gray-50
+          - @columns.each do |col|
+            td.px-6.py-3 = record.public_send(col[:field])
+          - if @actions
+            td.px-6.py-3.text-right.space-x-2
+              = link_to "Show", url_for([record]), class: "text-blue-600 hover:underline"
+              = link_to "Edit", url_for([:edit, record]), class: "text-yellow-600 hover:underline"
+              = link_to "Delete", url_for([ record]), method: :delete, data: { confirm: "Are you sure?" }, class: "text-red-600 hover:underline"

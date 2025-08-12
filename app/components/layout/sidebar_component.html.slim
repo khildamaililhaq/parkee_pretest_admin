@@ -1,0 +1,18 @@
+div.w-64.bg-white.border-r.border-gray-200.h-screen.flex.flex-col.justify-between.shadow-sm
+
+  // 🔝 Header
+  .p-6.font-bold.text-xl.text-gray-800.border-b.border-gray-100
+    | My Dashboard
+
+  // 📋 Menu list
+  ul.flex-1.space-y-1.px-3.py-4.overflow-y-auto
+    - @menu.each_with_index do |item, index|
+      - if item[:collapsible]
+        = render Shared::CollapsibleMenuComponent.new(title: item[:title], id: "menu-#{index}", items: item[:children],)
+      - else
+        = render Layout::MenuItemComponent.new(title: item[:title], path: item[:path])
+
+  // 🔚 Optional bottom actions
+  .p-4.border-t.border-gray-100.text-sm.text-gray-500
+    / = link_to "Logout", "", method: :delete, class: "hover:text-red-600 transition"
+    /   div.w-64.bg-white.border-r.border-gray-200.h-screen.flex.flex-col.justify-between.shadow-sm

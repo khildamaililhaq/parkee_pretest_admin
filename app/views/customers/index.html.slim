@@ -1,0 +1,16 @@
+turbo-frame id="main_content"
+  main.px-6.py-4.space-y-6
+    / = render partial: "filters"
+
+    .flex.justify-end
+      = link_to "➕ Add", new_customer_path, class: "px-4 py-2 bg-blue-600 text-white rounded"
+
+    - if @customers.any?
+      = render Crud::TableComponent.new(columns: [ \
+      { label: "Name", field: "name" }, \
+      { label: "Phone", field: "phone_number" } \
+      ], records: @customers)
+
+      = render Shared::PaginationComponent.new(paginated_collection: @customers)
+    - else
+      p.text-gray-500 No customers found.

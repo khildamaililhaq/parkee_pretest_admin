@@ -1,0 +1,30 @@
+= form_with(model: customer) do |form|
+  - if customer.errors.any?
+    div style="color: red"
+      h2 = "#{pluralize(customer.errors.count, "error")} prohibited this customer from being saved:"
+      ul
+        - customer.errors.each do |error|
+          li = error.full_message
+
+  div
+    = form.label :name, style: "display: block"
+    = form.text_field :name
+
+  div
+    = form.label :address, style: "display: block"
+    = form.text_field :address
+
+  div
+    = form.label :phone_number, style: "display: block"
+    = form.text_field :phone_number
+
+  div
+    = form.label :level, style: "display: block"
+    = form.number_field :level
+
+  div
+    = form.label :is_active, style: "display: block"
+    = form.checkbox :is_active
+
+  div
+    = form.submit

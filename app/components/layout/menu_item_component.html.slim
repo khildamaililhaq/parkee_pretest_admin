@@ -1,0 +1,6 @@
+li
+  - link_classes = "block px-2 py-2 rounded hover:bg-gray-200"
+  - link_classes += " bg-gray-200 font-semibold" if active?
+
+  a href=@path class=link_classes
+    = @title

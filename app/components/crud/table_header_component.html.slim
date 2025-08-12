@@ -1,0 +1,8 @@
+- classes = "cursor-pointer px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-600 hover:text-blue-600"
+- classes += " text-blue-600" if active?
+
+th
+  = link_to request.params.merge(sort: @field, direction: direction), class: classes do
+    span = @label
+    - if active?
+      = direction == "asc" ? " ↑" : " ↓"

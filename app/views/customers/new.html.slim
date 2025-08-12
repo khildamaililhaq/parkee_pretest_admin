@@ -1,0 +1,9 @@
+turbo-frame id="main_content"
+  h1 New customer
+
+  == render "form", customer: @customer
+
+  br
+
+  div
+    = link_to "Back to customers", customers_path

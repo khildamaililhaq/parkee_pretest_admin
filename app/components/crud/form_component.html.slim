@@ -1,0 +1,10 @@
+= form_with model: @model, url: @url, method: @method, class: "space-y-4" do |f|
+  .grid.grid-cols-1.md:grid-cols-2.gap-6
+    - @model.attribute_names.reject { |a| a.in?(%w[id created_at updated_at]) }.each do |attr|
+      .flex.flex-col
+        = f.label attr.humanize, class: "text-sm font-medium text-gray-600"
+        = f.text_field attr, class: "mt-1 px-3 py-2 border border-gray-300 rounded-md w-full"
+
+  .flex.justify-between.items-center
+    = link_to "Cancel", :back, class: "text-gray-500 hover:underline"
+    = f.submit "Save", class: "px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"

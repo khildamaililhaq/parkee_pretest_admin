@@ -1,0 +1,20 @@
+- button_classes = "flex items-center justify-between w-full px-2 py-2 hover:bg-gray-200 rounded"
+- button_classes += " bg-gray-200 font-semibold" if active?
+
+li data-controller="collapsible" data-collapsible-open-value=active?
+
+  button type="button" data-action="click->collapsible#toggle" class=button_classes
+    span = @title
+    svg.w-4.h-4.ml-2 fill="currentColor" viewBox="0 0 20 20" data-collapsible-target="icon" class=(active? ? "rotate-180" : "")
+      path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.084l3.71-3.853a.75.75 0 111.08 1.04l-4.25 4.417a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd"
+
+  - ul_classes = "py-2 space-y-1"
+  - ul_classes += " hidden" unless active?
+
+  ul class=ul_classes data-collapsible-target="content"
+    - @items.each do |item|
+      li
+        - item_classes = "block pl-6 py-1 hover:text-blue-600"
+        - item_classes += " text-blue-600 font-semibold" if helpers.current_page?(item[:path])
+        a href=item[:path] class=item_classes
+          = item[:title]

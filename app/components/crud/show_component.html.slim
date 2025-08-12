@@ -1,0 +1,7 @@
+.card.bg-white.shadow-md.rounded-xl.p-6
+  h2.text-xl.font-semibold.mb-4 = @title
+  dl
+    - @attributes.each do |label, value|
+      div.flex.justify-between.border-b.py-2
+        dt.font-medium.text-gray-700 = label
+        dd.text-gray-900 = value
